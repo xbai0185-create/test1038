@@ -1,0 +1,330 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #0f090c;
+  --bg-mahogany: #1b1116;
+  --bg-surface: #25171e;
+  --bg-elevated: #2f1e27;
+  --border-brass: rgba(212, 163, 75, 0.28);
+  --border-subtle: rgba(242, 232, 213, 0.12);
+  --text-bone: #f2e8d5;
+  --text-muted: #b5a399;
+  --accent-gold: #d4a34b;
+  --accent-crimson: #b83336;
+  --accent-cursed: #4d9a82;
+  --font-display: 'Cinzel', 'Noto Serif SC', 'Songti SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-void);
+    color: var(--text-bone);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom Atmospheric Keyframes (compositor-only: transform & opacity) */
+@keyframes candleFlicker {
+  0%, 100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes floatEmber {
+  0% {
+    transform: translateY(0px) translateX(0px) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-90px) translateX(18px) scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes customerEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dealStamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.35) rotate(-8deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.96) rotate(-4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-5deg);
+  }
+}
+
+@keyframes curseShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes fusionPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes puppetBreathe {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  50% {
+    transform: translateY(-3px) scaleY(1.015);
+  }
+}
+
+@keyframes puppetFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(-0.8deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.8deg);
+  }
+}
+
+@keyframes puppetTalk {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  25% {
+    transform: translateY(-2.5px) scaleY(1.025);
+  }
+  50% {
+    transform: translateY(0px) scaleY(0.99);
+  }
+  75% {
+    transform: translateY(-1.5px) scaleY(1.018);
+  }
+}
+
+@keyframes mouthSpeak {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  30% {
+    transform: scaleY(1.15);
+  }
+  60% {
+    transform: scaleY(0.55);
+  }
+  85% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes eyeBlink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes puppetHappy {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  40% {
+    transform: translateY(-8px) scale(1.03);
+  }
+  70% {
+    transform: translateY(-2px) scale(0.99);
+  }
+}
+
+@keyframes puppetNervous {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  25% {
+    transform: translateX(-1.5px);
+  }
+  75% {
+    transform: translateX(1.5px);
+  }
+}
+
+@keyframes soundBar {
+  0%, 100% {
+    transform: scaleY(0.3);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes candleFlameSway {
+  0%, 100% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 0.92;
+  }
+  35% {
+    transform: scale(1.06, 0.96) rotate(3deg);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(0.96, 1.07) rotate(-1deg);
+    opacity: 0.88;
+  }
+}
+
+.animate-candle {
+  animation: candleFlicker 3.2s ease-in-out infinite;
+}
+
+.animate-candle-flame {
+  transform-origin: center bottom;
+  animation: candleFlameSway 1.7s ease-in-out infinite;
+}
+
+.animate-ember {
+  animation: floatEmber 6s ease-in infinite;
+}
+
+.animate-customer-enter {
+  animation: customerEnter 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-puppet-breathe {
+  transform-origin: center bottom;
+  animation: puppetBreathe 3.4s ease-in-out infinite;
+}
+
+.animate-puppet-float {
+  transform-origin: center bottom;
+  animation: puppetFloat 3.6s ease-in-out infinite;
+}
+
+.animate-puppet-talk {
+  transform-origin: center bottom;
+  animation: puppetTalk 0.28s ease-in-out infinite;
+}
+
+.animate-mouth-speak {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: mouthSpeak 0.22s ease-in-out infinite;
+}
+
+.animate-eye-blink {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: eyeBlink 4.2s ease-in-out infinite;
+}
+
+.animate-puppet-happy {
+  transform-origin: center bottom;
+  animation: puppetHappy 0.9s ease-in-out infinite;
+}
+
+.animate-puppet-nervous {
+  transform-origin: center bottom;
+  animation: puppetNervous 0.24s ease-in-out infinite;
+}
+
+.animate-sound-bar {
+  transform-origin: center bottom;
+  animation: soundBar 0.48s ease-in-out infinite;
+}
+
+.animate-deal-stamp {
+  animation: dealStamp 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-curse-shake {
+  animation: curseShake 360ms ease-in-out;
+}
+
+.animate-fusion-pulse {
+  animation: fusionPulse 1.4s ease-in-out infinite;
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #140c10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 163, 75, 0.25);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 163, 75, 0.45);
+}

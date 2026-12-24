@@ -1,0 +1,6 @@
+{
+  "name": "Soul Pawnshop: Weird Collaterals",
+  "description": "Manage a bankrupt pawnshop in Hell where mortal flaws, awkward memories, and cursed emotions are collateral.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
